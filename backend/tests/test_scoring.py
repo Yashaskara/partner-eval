@@ -1,4 +1,4 @@
-from backend.src.routes.analysis import _compute_composite
+from src.routes.analysis import _compute_composite
 
 
 def test_composite_weighted_average():

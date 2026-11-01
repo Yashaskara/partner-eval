@@ -9,11 +9,11 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from backend.src import config
-from backend.src import db as db_module
-from backend.src.db import DOMAINS, db
-from backend.src.middleware import AuthenticatedUser
-from backend.src.routes import analysis
+from src import config
+from src import db as db_module
+from src.db import DOMAINS, db
+from src.middleware import AuthenticatedUser
+from src.routes import analysis
 
 USER_ID = "user-1"
 
