@@ -56,26 +56,28 @@ export default function PartnerDetail() {
     <div className="page">
       <Link to="/" style={{ fontSize: 12.5, textDecoration: 'none' }}>← Roster</Link>
 
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 40, marginTop: 20 }}>
-        <div>
+      <div className="page-head" style={{ marginTop: 20 }}>
+        <div style={{ minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
             <span className="tag tag-neutral">{STATUS_LABEL[partner.status]}</span>
             {partner.stale && <span className="tag tag-accent">score is stale</span>}
           </div>
-          <h1 style={{ fontWeight: 400, fontSize: 52, margin: '0 0 8px' }}>{partner.name}</h1>
+          <h1 className="detail-title">{partner.name}</h1>
           <div className="text-muted" style={{ fontSize: 13.5 }}>{partner.source}</div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 34, flex: 'none' }}>
+        <div className="page-head-actions detail-head-actions" style={{ gap: 'var(--space-3) 34px' }}>
           {composite != null && (
-            <div style={{ textAlign: 'right' }}>
-              <div className="num" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, fontSize: 76, lineHeight: 0.9, color: scoreColor(composite) }}>{composite.toFixed(1)}</div>
+            <div className="detail-score-block">
+              <div className="num detail-score" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, lineHeight: 0.9, color: scoreColor(composite) }}>{composite.toFixed(1)}</div>
               <div className="text-muted" style={{ fontSize: 10.5, letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: 6 }}>weighted · out of 10</div>
             </div>
           )}
-          <button className="btn btn-primary" onClick={handleAnalyze} disabled={analyzing}>
-            {analyzing ? 'Analysing…' : '↻ Recompute'}
-          </button>
-          <button className="btn btn-secondary" onClick={() => setEditing(partner)}>Edit</button>
+          <span style={{ display: 'flex', gap: 10 }}>
+            <button className="btn btn-primary" onClick={handleAnalyze} disabled={analyzing}>
+              {analyzing ? 'Analysing…' : '↻ Recompute'}
+            </button>
+            <button className="btn btn-secondary" onClick={() => setEditing(partner)}>Edit</button>
+          </span>
         </div>
       </div>
 
@@ -89,7 +91,7 @@ export default function PartnerDetail() {
 
       <hr className="hr" style={{ margin: '28px 0 0' }} />
 
-      <div style={{ display: 'grid', gridTemplateColumns: '340px 1fr', gap: 48, paddingTop: 30 }}>
+      <div className="detail-grid">
         {/* Sidebar */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
           <div>
@@ -134,17 +136,17 @@ export default function PartnerDetail() {
         </div>
 
         {/* Main column */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           {latestRun && (
-            <div style={{ border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-md)', padding: '22px 24px', marginBottom: 30 }}>
+            <div style={{ border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-md)', padding: '20px clamp(14px, 4vw, 24px)', marginBottom: 30 }}>
               <div className="card-kicker" style={{ marginBottom: 8 }}>The overall read · {latestRun.model}</div>
-              <p style={{ fontSize: 15.5, lineHeight: 1.7, margin: 0, textAlign: 'justify', hyphens: 'auto' }}>{latestRun.summary}</p>
+              <p style={{ fontSize: 15.5, lineHeight: 1.7, margin: 0, hyphens: 'auto' }}>{latestRun.summary}</p>
             </div>
           )}
 
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 16, marginBottom: 14 }}>
+          <div className="section-head">
             <h4 style={{ margin: 0 }}>Domain by domain</h4>
-            <span style={{ display: 'flex', alignItems: 'baseline', gap: 14, flex: 'none' }}>
+            <span style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px 14px' }}>
               <span className="text-muted" style={{ fontSize: 11 }}>Priority weights come from your own profile</span>
               {assessments.length > 0 && (
                 <button className="btn btn-ghost" style={{ paddingRight: 0 }} onClick={() => setEditingDomains(e => !e)}>
@@ -167,7 +169,7 @@ export default function PartnerDetail() {
               const state = a ? stateOf(a.score) : 'unknown';
               const known = (domainMap[d.key] || '').trim();
               return (
-                <div key={d.key} style={{ display: 'grid', gridTemplateColumns: '22px 1fr 64px', gap: 16, padding: '16px 0', borderTop: '1px solid var(--color-divider)', alignItems: 'start' }}>
+                <div key={d.key} style={{ display: 'grid', gridTemplateColumns: '16px minmax(0, 1fr) 40px', gap: 14, padding: '16px 0', borderTop: '1px solid var(--color-divider)', alignItems: 'start' }}>
                   <DomainMark state={state} size="lg" />
                   <div>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap', marginBottom: 4 }}>
@@ -234,7 +236,7 @@ function DomainFormList({ partnerId, domains, scoreMap = {}, onSaved }) {
         const a = scoreMap[d.key];
         return (
           <div key={d.key} style={{ borderTop: '1px solid var(--color-divider)', padding: '14px 0' }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '2px 10px', marginBottom: 4 }}>
               <label style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 16 }}>{d.label}</label>
               {a && (
                 <span className="text-muted" style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase' }}>

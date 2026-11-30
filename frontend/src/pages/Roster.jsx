@@ -64,15 +64,15 @@ export default function Roster() {
 
   return (
     <div className="page">
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 32 }}>
-        <div style={{ maxWidth: 620 }}>
-          <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10 }}>The roster</div>
-          <h1 style={{ fontWeight: 400, fontSize: 46, margin: '0 0 10px' }}>People you're getting to know</h1>
+      <div className="page-head">
+        <div className="page-head-intro">
+          <div className="eyebrow">The roster</div>
+          <h1 className="page-title">People you're getting to know</h1>
           <p className="text-muted" style={{ fontSize: 14, margin: 0 }}>
             Scores are yours, not theirs — a weighted read of how someone sits against the twelve things you said matter, in the order you said they mattered.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10, flex: 'none' }}>
+        <div className="page-head-actions">
           <button className="btn btn-primary" onClick={() => setShowAdd(true)}>＋ Add someone</button>
         </div>
       </div>
@@ -83,14 +83,14 @@ export default function Roster() {
         <EmptyState onAdd={() => setShowAdd(true)} />
       ) : (
         <>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', marginBottom: 22 }}>
+          <div className="toolbar">
             <div className="seg">
               {[['all', `All ${statusCounts.all}`], ['active', `Active ${statusCounts.active || 0}`], ['paused', `Paused ${statusCounts.paused || 0}`], ['rejected', `Closed ${statusCounts.rejected || 0}`]].map(([key, label]) => (
                 <button key={key} className={`seg-opt${filter === key ? ' active' : ''}`} onClick={() => setFilter(key)}>{label}</button>
               ))}
             </div>
 
-            <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 14, fontSize: 11, color: 'color-mix(in srgb, var(--color-text) 55%, transparent)' }}>
+            <span className="roster-legend">
               {[['aligned', 'Aligned'], ['watch', 'Worth watching'], ['flag', 'Flag'], ['unknown', 'Not yet known']].map(([s, label]) => (
                 <span key={s} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   <DomainMark state={s} size="sm" />{label}
@@ -98,7 +98,7 @@ export default function Roster() {
               ))}
             </span>
 
-            <div className="seg" style={{ marginLeft: 16 }}>
+            <div className="seg">
               <button className={`seg-opt${view === 'grid' ? ' active' : ''}`} onClick={() => setView('grid')}>Cards</button>
               <button className={`seg-opt${view === 'list' ? ' active' : ''}`} onClick={() => setView('list')}>List</button>
             </div>
@@ -126,15 +126,15 @@ export default function Roster() {
 
 function EmptyState({ onAdd }) {
   return (
-    <div style={{ border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-md)', padding: '96px 40px', textAlign: 'center' }}>
-      <div style={{ display: 'flex', gap: 7, justifyContent: 'center', marginBottom: 26 }}>
+    <div style={{ border: '1px solid var(--color-divider)', borderRadius: 'var(--radius-md)', padding: '72px 20px', textAlign: 'center' }}>
+      <div style={{ display: 'flex', gap: 7, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 26 }}>
         {DOMAINS.map(d => <DomainMark key={d.key} state="unknown" size="lg" />)}
       </div>
       <h3 style={{ fontWeight: 400, fontSize: 27, margin: '0 0 8px' }}>Nobody here yet</h3>
       <p className="text-muted" style={{ fontSize: 14, maxWidth: 400, margin: '0 auto 22px' }}>
         Add the first person after you've met them — even half-remembered impressions are enough to start. You can fill the rest in as you learn it.
       </p>
-      <div style={{ display: 'flex', gap: 10, justifyContent: 'center' }}>
+      <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
         <button className="btn btn-primary" onClick={onAdd}>＋ Add someone</button>
         <Link to="/profile" className="btn btn-ghost">First, set up your own profile →</Link>
       </div>
@@ -144,7 +144,7 @@ function EmptyState({ onAdd }) {
 
 function CardGrid({ partners, navigate }) {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 20 }}>
+    <div className="card-grid">
       {partners.map(p => {
         const counts = getDomainCounts(p.assessments);
         const score = p.compositeScore;
@@ -152,9 +152,9 @@ function CardGrid({ partners, navigate }) {
           <div key={p.id} className="k-card-link" onClick={() => navigate(`/partner/${p.id}`)} style={{ cursor: 'pointer' }}>
             <div className="card" style={{ padding: 20, gap: 0, height: '100%', transition: 'border-color .15s' }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 14 }}>
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <div className="card-kicker" style={{ marginBottom: 5 }}>{STATUS_LABEL[p.status]}</div>
-                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: 24, lineHeight: 1.1 }}>{p.name}</div>
+                  <div style={{ fontFamily: 'var(--font-heading)', fontSize: 24, lineHeight: 1.1, overflowWrap: 'anywhere' }}>{p.name}</div>
                   <div className="text-muted" style={{ fontSize: 12.5, marginTop: 4 }}>{p.source}</div>
                 </div>
                 {score != null && (
@@ -191,21 +191,21 @@ function RankedList({ partners, navigate }) {
         const counts = getDomainCounts(p.assessments);
         const score = p.compositeScore;
         return (
-          <div key={p.id} className="k-row" onClick={() => navigate(`/partner/${p.id}`)} style={{ cursor: 'pointer', display: 'grid', gridTemplateColumns: '90px 1fr 210px 150px 120px', alignItems: 'center', gap: 26, padding: '24px 12px', borderBottom: '1px solid var(--color-divider)' }}>
-            <div className="num" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, fontSize: 52, lineHeight: 1, color: 'var(--color-neutral-400)' }}>
+          <div key={p.id} className="k-row ranked-row" onClick={() => navigate(`/partner/${p.id}`)}>
+            <div className="num rr-rank" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, lineHeight: 1, color: 'var(--color-neutral-400)' }}>
               {String(i + 1).padStart(2, '0')}
             </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-heading)', fontSize: 26, lineHeight: 1.1 }}>{p.name}</div>
+            <div className="rr-name">
+              <div style={{ fontFamily: 'var(--font-heading)', fontSize: 26, lineHeight: 1.1, overflowWrap: 'anywhere' }}>{p.name}</div>
               <div className="text-muted" style={{ fontSize: 12.5, marginTop: 4 }}>{p.source}</div>
             </div>
-            <DomainStrip assessments={p.assessments} />
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
+            <div className="rr-strip"><DomainStrip assessments={p.assessments} /></div>
+            <div className="rr-tags" style={{ display: 'flex', alignItems: 'center', gap: 7, flexWrap: 'wrap' }}>
               <span className="tag tag-neutral">{STATUS_LABEL[p.status]}</span>
               {p.stale && <span className="tag tag-accent">stale</span>}
               {counts.flag > 0 && <span className="tag tag-outline">{counts.flag === 1 ? '1 flag' : `${counts.flag} flags`}</span>}
             </div>
-            <div style={{ textAlign: 'right' }}>
+            <div className="rr-score" style={{ textAlign: 'right' }}>
               {score != null && (
                 <>
                   <div className="num" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, fontSize: 42, lineHeight: 1, color: scoreColor(score) }}>{score.toFixed(1)}</div>

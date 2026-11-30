@@ -15,7 +15,7 @@ export default function Login() {
 
   return (
     <div className="page" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', flexDirection: 'column', gap: 24 }}>
-      <div style={{ textAlign: 'center', maxWidth: 400 }}>
+      <div style={{ textAlign: 'center', maxWidth: 400, width: '100%' }}>
         <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 12 }}>Welcome to</div>
         <h1 style={{ fontWeight: 400, fontSize: 52, margin: '0 0 12px', fontFamily: 'var(--font-heading)' }}>Anvaya</h1>
         <p className="text-muted" style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 32px' }}>

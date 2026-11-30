@@ -9,8 +9,8 @@ export default function Admin() {
   return (
     <div className="page page-narrow">
       <div style={{ maxWidth: 620, marginBottom: 20 }}>
-        <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10 }}>Admin</div>
-        <h1 style={{ fontWeight: 400, fontSize: 46, margin: '0 0 10px' }}>Dashboard</h1>
+        <div className="eyebrow">Admin</div>
+        <h1 className="page-title">Dashboard</h1>
         <p className="text-muted" style={{ fontSize: 14, margin: 0 }}>
           Manage access, monitor usage, and set limits.
         </p>
@@ -78,8 +78,8 @@ function AllowlistTab() {
 
       <div style={{ borderTop: '1px solid var(--color-divider)' }}>
         {list.map(item => (
-          <div key={item.email} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 10px', borderBottom: '1px solid var(--color-divider)' }}>
-            <div>
+          <div key={item.email} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '12px 10px', borderBottom: '1px solid var(--color-divider)' }}>
+            <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
               <div style={{ fontSize: 14, fontWeight: 500 }}>{item.email}</div>
               <div className="text-muted" style={{ fontSize: 11, marginTop: 2 }}>
                 Added {item.added_at ? new Date(item.added_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'unknown'}
@@ -127,7 +127,7 @@ function UsersTab() {
   return (
     <div>
       {usage?.allTime && (
-        <div style={{ display: 'flex', gap: 30, marginBottom: 22 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px 30px', marginBottom: 22 }}>
           <div>
             <div className="text-muted" style={{ fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Total tokens</div>
             <div style={{ fontSize: 28, fontFamily: 'var(--font-heading)', fontWeight: 600 }}>
@@ -147,8 +147,8 @@ function UsersTab() {
 
       <div style={{ borderTop: '1px solid var(--color-divider)' }}>
         {users.map(u => (
-          <div key={u.id} style={{ display: 'grid', gridTemplateColumns: '1fr 100px 80px 80px', gap: 16, padding: '14px 10px', borderBottom: '1px solid var(--color-divider)', alignItems: 'center' }}>
-            <div>
+          <div key={u.id} className="admin-user-row">
+            <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
               <div style={{ fontSize: 14, fontWeight: 500 }}>{u.name || u.email}</div>
               <div className="text-muted" style={{ fontSize: 11 }}>{u.email}</div>
             </div>
@@ -209,8 +209,8 @@ function LimitsTab() {
       </p>
       <div style={{ borderTop: '1px solid var(--color-divider)' }}>
         {users.map(u => (
-          <div key={u.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '14px 10px', borderBottom: '1px solid var(--color-divider)' }}>
-            <div style={{ flex: 1 }}>
+          <div key={u.id} style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, columnGap: 14, padding: '14px 10px', borderBottom: '1px solid var(--color-divider)' }}>
+            <div style={{ flex: '1 1 200px', minWidth: 0, overflowWrap: 'anywhere' }}>
               <div style={{ fontSize: 14, fontWeight: 500 }}>{u.name || u.email}</div>
               <div className="text-muted" style={{ fontSize: 11 }}>{u.email}</div>
             </div>
@@ -280,16 +280,18 @@ function RequestsTab({ onCountChange }) {
 
       <div style={{ borderTop: '1px solid var(--color-divider)' }}>
         {pending.map(r => (
-          <div key={r.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 14, padding: '14px 10px', borderBottom: '1px solid var(--color-divider)' }}>
-            <div style={{ flex: 1, minWidth: 0 }}>
+          <div key={r.id} style={{ display: 'flex', alignItems: 'flex-start', flexWrap: 'wrap', gap: 10, columnGap: 14, padding: '14px 10px', borderBottom: '1px solid var(--color-divider)' }}>
+            <div style={{ flex: '1 1 220px', minWidth: 0, overflowWrap: 'anywhere' }}>
               <div style={{ fontSize: 14, fontWeight: 500 }}>{r.email}</div>
               <div className="text-muted" style={{ fontSize: 11, marginTop: 2 }}>
                 Requested {r.created_at ? new Date(r.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'unknown'}
               </div>
               {r.note && <div className="text-muted" style={{ fontSize: 12.5, marginTop: 6, fontStyle: 'italic' }}>“{r.note}”</div>}
             </div>
-            <button className="btn btn-primary" style={{ fontSize: 12 }} disabled={busy === r.id} onClick={() => act(r.id, 'approve')}>Approve</button>
-            <button className="btn btn-secondary" style={{ fontSize: 12 }} disabled={busy === r.id} onClick={() => act(r.id, 'reject')}>Reject</button>
+            <span style={{ display: 'flex', gap: 10 }}>
+              <button className="btn btn-primary" style={{ fontSize: 12 }} disabled={busy === r.id} onClick={() => act(r.id, 'approve')}>Approve</button>
+              <button className="btn btn-secondary" style={{ fontSize: 12 }} disabled={busy === r.id} onClick={() => act(r.id, 'reject')}>Reject</button>
+            </span>
           </div>
         ))}
         {pending.length === 0 && <p className="text-muted" style={{ padding: 20, textAlign: 'center' }}>No pending requests</p>}
@@ -301,7 +303,7 @@ function RequestsTab({ onCountChange }) {
           <div style={{ borderTop: '1px solid var(--color-divider)' }}>
             {reviewed.map(r => (
               <div key={r.id} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 10px', borderBottom: '1px solid var(--color-divider)' }}>
-                <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                   <div style={{ fontSize: 13.5 }}>{r.email}</div>
                   <div className="text-muted" style={{ fontSize: 11, marginTop: 2 }}>
                     {r.status === 'approved' ? 'Approved' : 'Rejected'}

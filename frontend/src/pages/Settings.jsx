@@ -26,8 +26,8 @@ export default function Settings() {
 
   return (
     <div className="page page-settings">
-      <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10 }}>Settings</div>
-      <h1 style={{ fontWeight: 400, fontSize: 46, margin: '0 0 10px' }}>Where the thinking happens</h1>
+      <div className="eyebrow">Settings</div>
+      <h1 className="page-title">Where the thinking happens</h1>
       <p className="text-muted" style={{ fontSize: 14, margin: 0, maxWidth: 560 }}>
         One provider at a time, on purpose — scores written by different models aren't comparable, and comparing is the whole point.
       </p>
@@ -42,11 +42,11 @@ export default function Settings() {
             style={{ padding: '16px 18px', gap: 0, borderColor: p.active ? 'var(--color-accent)' : 'var(--color-divider)', cursor: 'pointer' }}
             onClick={() => setProvider(p.id)}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, columnGap: 14 }}>
               <span style={{ width: 16, height: 16, flex: 'none', borderRadius: '50%', border: '1.5px solid var(--color-divider)', ...(p.active ? { borderColor: 'var(--color-accent)', background: 'var(--color-accent)', boxShadow: 'inset 0 0 0 4px var(--color-bg)' } : {}) }} />
-              <div style={{ flex: 1 }}>
+              <div style={{ flex: '1 1 160px', minWidth: 0 }}>
                 <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 17 }}>{p.name}</div>
-                <div className="text-muted num" style={{ fontSize: 12, marginTop: 2 }}>{p.model}</div>
+                <div className="text-muted num" style={{ fontSize: 12, marginTop: 2, overflowWrap: 'anywhere' }}>{p.model}</div>
               </div>
               <span className="tag" style={p.keySet ? { background: 'var(--color-accent-100)', color: 'var(--color-accent-800)' } : { border: '1px solid var(--color-neutral-400)', color: 'var(--color-neutral-700)' }}>
                 {p.keyMasked}
@@ -67,7 +67,7 @@ export default function Settings() {
         Every stored score keeps the name of the model that wrote it. Switch now and the roster will show which reads came from where until you recompute them.
       </p>
       {(settings?.provenance || []).length > 0 ? (
-        <table className="table">
+        <div className="table-scroll"><table className="table">
           <thead>
             <tr><th>Model</th><th>Assessments written</th><th>Most recent</th></tr>
           </thead>
@@ -80,7 +80,7 @@ export default function Settings() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : (
         <p className="text-muted" style={{ fontSize: 13 }}>No assessments written yet.</p>
       )}

@@ -165,7 +165,7 @@ export default function DomainQA({ domain, onComplete, onClose }) {
 
               <div style={{ marginBottom: 20 }}>
                 <div style={{ fontSize: 12, color: 'var(--color-neutral-600)', marginBottom: 8 }}>Inferred priority</div>
-                <div className="seg" style={{ marginBottom: 8 }}>
+                <div className="seg" style={{ marginBottom: 8, flexWrap: 'wrap' }}>
                   {[1, 2, 3].map(p => (
                     <button key={p} className={`seg-opt${priority === p ? ' active' : ''}`} onClick={() => setPriority(p)}>
                       {p} — {PRIORITY_WORD[p]}

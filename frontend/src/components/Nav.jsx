@@ -7,13 +7,15 @@ export default function Nav({ user }) {
   return (
     <nav className="nav">
       <span className="nav-brand">Anvaya</span>
-      <NavLink to="/" end>Roster</NavLink>
-      <NavLink to="/compare">Compare</NavLink>
-      <NavLink to="/profile">Your profile</NavLink>
-      <NavLink to="/settings">Settings</NavLink>
-      <NavLink to="/about">About</NavLink>
-      {isAdmin && <NavLink to="/admin">Admin</NavLink>}
-      <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div className="nav-links">
+        <NavLink to="/" end>Roster</NavLink>
+        <NavLink to="/compare">Compare</NavLink>
+        <NavLink to="/profile">Your profile</NavLink>
+        <NavLink to="/settings">Settings</NavLink>
+        <NavLink to="/about">About</NavLink>
+        {isAdmin && <NavLink to="/admin">Admin</NavLink>}
+      </div>
+      <span className="nav-user">
         {user?.image && (
           <img
             src={user.image}
@@ -22,7 +24,7 @@ export default function Nav({ user }) {
             referrerPolicy="no-referrer"
           />
         )}
-        <span className="text-muted" style={{ fontSize: 12.5 }}>{user?.name}</span>
+        <span className="text-muted nav-user-name">{user?.name}</span>
         <button
           className="btn btn-ghost"
           style={{ fontSize: 11, padding: '3px 8px' }}

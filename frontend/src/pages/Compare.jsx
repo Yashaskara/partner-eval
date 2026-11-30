@@ -32,8 +32,8 @@ export default function Compare() {
 
   return (
     <div className="page">
-      <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10 }}>Side by side</div>
-      <h1 style={{ fontWeight: 400, fontSize: 46, margin: '0 0 10px' }}>Compare</h1>
+      <div className="eyebrow">Side by side</div>
+      <h1 className="page-title">Compare</h1>
       <p className="text-muted" style={{ fontSize: 14, margin: '0 0 24px', maxWidth: 640 }}>
         Twelve rows, one column each. Nothing here is a verdict — it's just the same questions asked of everyone, in the order you weighted them.
       </p>
@@ -78,10 +78,10 @@ export default function Compare() {
 function MatrixView({ partners }) {
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table className="table" style={{ tableLayout: 'fixed', minWidth: 600 }}>
+      <table className="table matrix-table" style={{ tableLayout: 'fixed', minWidth: 180 + partners.length * 170 }}>
         <thead>
           <tr>
-            <th style={{ width: 210 }}>Domain</th>
+            <th style={{ width: 'clamp(110px, 25vw, 210px)' }}>Domain</th>
             {partners.map(p => {
               const score = p.latestRun?.composite_score;
               return (
@@ -127,17 +127,17 @@ function DuelView({ left, right }) {
 
   return (
     <div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 150px 1fr', alignItems: 'end', gap: 20, paddingBottom: 18, borderBottom: '1px solid var(--color-divider)' }}>
+      <div className="duel-grid" style={{ alignItems: 'end', paddingBottom: 18, borderBottom: '1px solid var(--color-divider)' }}>
         <div style={{ textAlign: 'right' }}>
-          <div style={{ fontFamily: 'var(--font-heading)', fontSize: 30 }}>{left.name}</div>
+          <div className="duel-name" style={{ fontFamily: 'var(--font-heading)' }}>{left.name}</div>
           <div className="text-muted" style={{ fontSize: 12.5 }}>{left.source}</div>
-          {lScore != null && <div className="num" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, fontSize: 56, lineHeight: 1, color: scoreColor(lScore) }}>{lScore.toFixed(1)}</div>}
+          {lScore != null && <div className="num duel-score" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, lineHeight: 1, color: scoreColor(lScore) }}>{lScore.toFixed(1)}</div>}
         </div>
-        <div className="text-muted" style={{ textAlign: 'center', fontFamily: 'var(--font-heading)', fontSize: 15, letterSpacing: '0.12em', textTransform: 'uppercase', paddingBottom: 14 }}>versus</div>
+        <div className="text-muted" style={{ textAlign: 'center', fontFamily: 'var(--font-heading)', fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase', paddingBottom: 14 }}>vs</div>
         <div>
-          <div style={{ fontFamily: 'var(--font-heading)', fontSize: 30 }}>{right.name}</div>
+          <div className="duel-name" style={{ fontFamily: 'var(--font-heading)' }}>{right.name}</div>
           <div className="text-muted" style={{ fontSize: 12.5 }}>{right.source}</div>
-          {rScore != null && <div className="num" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, fontSize: 56, lineHeight: 1, color: scoreColor(rScore) }}>{rScore.toFixed(1)}</div>}
+          {rScore != null && <div className="num duel-score" style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, lineHeight: 1, color: scoreColor(rScore) }}>{rScore.toFixed(1)}</div>}
         </div>
       </div>
 
@@ -148,19 +148,19 @@ function DuelView({ left, right }) {
         const rs = stateOf(ra?.score);
 
         return (
-          <div key={d.key} style={{ display: 'grid', gridTemplateColumns: '1fr 150px 1fr', alignItems: 'center', gap: 20, padding: '15px 0', borderBottom: '1px solid var(--color-divider)' }}>
+          <div key={d.key} className="duel-grid" style={{ alignItems: 'center', padding: '15px 0', borderBottom: '1px solid var(--color-divider)' }}>
             <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12 }}>
-              <span className="text-muted" style={{ fontSize: 12 }}>{la?.reasoning?.slice(0, 80)}{(la?.reasoning?.length || 0) > 80 ? '…' : ''}</span>
+              <span className="text-muted duel-reason" style={{ fontSize: 12 }}>{la?.reasoning?.slice(0, 80)}{(la?.reasoning?.length || 0) > 80 ? '…' : ''}</span>
               <span className="num" style={{ fontFamily: 'var(--font-heading)', fontSize: 22, opacity: la && ra && la.score > ra.score ? 1 : 0.45 }}>{la ? la.score : '—'}</span>
               <DomainMark state={ls} size="lg" />
             </div>
             <div style={{ textAlign: 'center' }}>
-              <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 14 }}>{d.label}</div>
+              <div className="duel-label" style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 14 }}>{d.label}</div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <DomainMark state={rs} size="lg" />
               <span className="num" style={{ fontFamily: 'var(--font-heading)', fontSize: 22, opacity: la && ra && ra.score > la.score ? 1 : 0.45 }}>{ra ? ra.score : '—'}</span>
-              <span className="text-muted" style={{ fontSize: 12 }}>{ra?.reasoning?.slice(0, 80)}{(ra?.reasoning?.length || 0) > 80 ? '…' : ''}</span>
+              <span className="text-muted duel-reason" style={{ fontSize: 12 }}>{ra?.reasoning?.slice(0, 80)}{(ra?.reasoning?.length || 0) > 80 ? '…' : ''}</span>
             </div>
           </div>
         );

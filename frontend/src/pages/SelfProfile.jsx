@@ -36,15 +36,15 @@ export default function SelfProfile() {
 
   return (
     <div className="page page-narrow">
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 30 }}>
-        <div style={{ maxWidth: 620 }}>
-          <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10 }}>Your profile</div>
-          <h1 style={{ fontWeight: 400, fontSize: 46, margin: '0 0 10px' }}>What you're actually looking for</h1>
+      <div className="page-head">
+        <div className="page-head-intro">
+          <div className="eyebrow">Your profile</div>
+          <h1 className="page-title">What you're actually looking for</h1>
           <p className="text-muted" style={{ fontSize: 14, margin: 0 }}>
             Everything downstream leans on this. The priorities you set here decide how heavily each domain counts when a partner is scored — so it's worth being honest rather than generous.
           </p>
         </div>
-        <div className="seg" style={{ flex: 'none' }}>
+        <div className="seg" style={{ flex: 'none', alignSelf: 'flex-start' }}>
           <button className={`seg-opt${tab === 'profile' ? ' active' : ''}`} onClick={() => setTab('profile')}>Your answers</button>
           <button className={`seg-opt${tab === 'prep' ? ' active' : ''}`} onClick={() => setTab('prep')}>Prep questions</button>
         </div>
@@ -96,7 +96,7 @@ function ProfileTab({ domainMap, profile, filledCount, p1Count, onSaved }) {
           Twelve domains · {p1Count} at first priority · {filledCount} filled
           {profile?.updated_at && ` · last edited ${new Date(profile.updated_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })}`}
         </span>
-        <span style={{ marginLeft: 'auto', display: 'flex', gap: 10, flex: 'none' }}>
+        <span style={{ marginLeft: 'auto', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn btn-secondary" onClick={() => setShowConversation(true)} disabled={filledCount === 0}>
             Refine via conversation
           </button>
@@ -113,7 +113,7 @@ function ProfileTab({ domainMap, profile, filledCount, p1Count, onSaved }) {
           const pct = dp ? Math.round((dp.answered / dp.total) * 100) : 0;
 
           return (
-            <div key={d.key} className="k-row" style={{ display: 'grid', gridTemplateColumns: '200px 1fr 230px', gap: 30, padding: '20px 10px', borderBottom: '1px solid var(--color-divider)', alignItems: 'start' }}>
+            <div key={d.key} className="k-row profile-row">
               <div style={{ cursor: 'pointer' }} onClick={() => setEditing(d.key)}>
                 <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 18 }}>{d.label}</div>
                 <div className="text-muted" style={{ fontSize: 11, marginTop: 3 }}>{d.hint}</div>
@@ -134,7 +134,7 @@ function ProfileTab({ domainMap, profile, filledCount, p1Count, onSaved }) {
                   Answer questions
                 </button>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'flex-end' }}>
+              <div className="profile-row-priority">
                 <span className="text-muted" style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', textAlign: 'right' }}>{PRIORITY_WORD[data.priority]}</span>
                 <div className="seg" style={{ flex: 'none' }}>
                   {[1, 2, 3].map(p => (
@@ -279,7 +279,7 @@ function PrepTab({ questions, onRegenerated }) {
                 </div>
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 18, margin: '16px 0 0 36px' }}>
+            <div className="prep-guides">
               {guideConfig.map(g => (
                 <div key={g.key} style={{ borderTop: `2px solid ${g.edge}`, paddingTop: 10 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 7, marginBottom: 5 }}>

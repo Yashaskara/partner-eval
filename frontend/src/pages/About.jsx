@@ -43,11 +43,11 @@ export default function About() {
   return (
     <div className="page page-narrow">
       {/* Hero */}
-      <div style={{ maxWidth: 660, marginBottom: 60 }}>
-        <div style={{ fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--color-accent)', marginBottom: 10 }}>
+      <div style={{ maxWidth: 660, marginBottom: 48 }}>
+        <div className="eyebrow">
           About Anvaya
         </div>
-        <h1 style={{ fontWeight: 400, fontSize: 46, margin: '0 0 16px' }}>
+        <h1 className="page-title" style={{ marginBottom: 16 }}>
           Know what you want. See where people stand.
         </h1>
         <p className="text-muted" style={{ fontSize: 15.5, lineHeight: 1.7, margin: 0 }}>
@@ -74,7 +74,7 @@ export default function About() {
       {/* How it works */}
       <div style={{ marginBottom: 60 }}>
         <h2 style={{ fontWeight: 400, fontSize: 32, margin: '0 0 36px' }}>How it works</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 30 }}>
+        <div className="grid-3">
           {STEPS.map(s => (
             <div key={s.num}>
               <div className="num" style={{ fontFamily: 'var(--font-heading)', fontSize: 36, color: 'var(--color-neutral-300)', marginBottom: 12 }}>
@@ -127,7 +127,7 @@ export default function About() {
       {/* Principles */}
       <div style={{ marginBottom: 60 }}>
         <h2 style={{ fontWeight: 400, fontSize: 32, margin: '0 0 36px' }}>Principles</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 30 }}>
+        <div className="grid-3">
           {PRINCIPLES.map(p => (
             <div key={p.heading}>
               <h3 style={{ fontWeight: 600, fontSize: 20, margin: '0 0 8px' }}>{p.heading}</h3>
