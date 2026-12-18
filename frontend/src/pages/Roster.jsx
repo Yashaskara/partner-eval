@@ -6,6 +6,7 @@ import DomainStrip, { getDomainCounts } from '../components/DomainStrip.jsx';
 import DomainMark from '../components/DomainMark.jsx';
 import Dialog from '../components/Dialog.jsx';
 import { useToast } from '../components/Toast.jsx';
+import EditPartnerDialog from '../components/EditPartnerDialog.jsx';
 
 export default function Roster() {
   const [partners, setPartners] = useState([]);
@@ -15,6 +16,7 @@ export default function Roster() {
   const [selfDomains, setSelfDomains] = useState([]);
   const [loading, setLoading] = useState(true);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const navigate = useNavigate();
   const toast = useToast();
@@ -136,11 +138,19 @@ export default function Roster() {
           )}
 
           {view === 'grid' ? (
-            <CardGrid partners={filtered} navigate={navigate} onDelete={setPendingDelete} />
+            <CardGrid partners={filtered} navigate={navigate} onEdit={setEditing} onDelete={setPendingDelete} />
           ) : (
-            <RankedList partners={filtered} navigate={navigate} onDelete={setPendingDelete} />
+            <RankedList partners={filtered} navigate={navigate} onEdit={setEditing} onDelete={setPendingDelete} />
           )}
         </>
+      )}
+
+      {editing && (
+        <EditPartnerDialog
+          partner={editing}
+          onClose={() => setEditing(null)}
+          onSaved={() => { setEditing(null); load(); }}
+        />
       )}
 
       {pendingDelete && (
@@ -185,19 +195,28 @@ function EmptyState({ onAdd }) {
   );
 }
 
-function RemoveButton({ partner, onDelete }) {
+function RowActions({ partner, onEdit, onDelete }) {
   return (
-    <button
-      className="btn roster-remove"
-      aria-label={`Remove ${partner.name}`}
-      onClick={e => { e.stopPropagation(); onDelete(partner); }}
-    >
-      Remove
-    </button>
+    <span className="roster-actions">
+      <button
+        className="btn roster-action"
+        aria-label={`Edit ${partner.name}`}
+        onClick={e => { e.stopPropagation(); onEdit(partner); }}
+      >
+        Edit
+      </button>
+      <button
+        className="btn roster-action roster-remove"
+        aria-label={`Remove ${partner.name}`}
+        onClick={e => { e.stopPropagation(); onDelete(partner); }}
+      >
+        Remove
+      </button>
+    </span>
   );
 }
 
-function CardGrid({ partners, navigate, onDelete }) {
+function CardGrid({ partners, navigate, onEdit, onDelete }) {
   return (
     <div className="card-grid">
       {partners.map(p => {
@@ -230,7 +249,7 @@ function CardGrid({ partners, navigate, onDelete }) {
                 {!p.latestRun && <span className="text-muted">not yet analysed</span>}
                 {p.stale && <span className="tag tag-accent">stale</span>}
                 {counts.flag > 0 && <span className="tag tag-outline">{counts.flag === 1 ? '1 flag' : `${counts.flag} flags`}</span>}
-                <span style={{ marginLeft: 'auto' }}><RemoveButton partner={p} onDelete={onDelete} /></span>
+                <span style={{ marginLeft: 'auto' }}><RowActions partner={p} onEdit={onEdit} onDelete={onDelete} /></span>
               </div>
             </div>
           </div>
@@ -240,7 +259,7 @@ function CardGrid({ partners, navigate, onDelete }) {
   );
 }
 
-function RankedList({ partners, navigate, onDelete }) {
+function RankedList({ partners, navigate, onEdit, onDelete }) {
   return (
     <div style={{ borderTop: '1px solid var(--color-divider)' }}>
       {partners.map((p, i) => {
@@ -260,7 +279,7 @@ function RankedList({ partners, navigate, onDelete }) {
               <span className="tag tag-neutral">{STATUS_LABEL[p.status]}</span>
               {p.stale && <span className="tag tag-accent">stale</span>}
               {counts.flag > 0 && <span className="tag tag-outline">{counts.flag === 1 ? '1 flag' : `${counts.flag} flags`}</span>}
-              <RemoveButton partner={p} onDelete={onDelete} />
+              <RowActions partner={p} onEdit={onEdit} onDelete={onDelete} />
             </div>
             <div className="rr-score" style={{ textAlign: 'right' }}>
               {score != null && (
