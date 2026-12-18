@@ -109,7 +109,7 @@ function MatrixView({ partners }) {
                       <span className="num" style={{ fontFamily: 'var(--font-heading)', fontSize: 19 }}>{a ? a.score : '—'}</span>
                       <span className="text-muted" style={{ fontSize: 11 }}>{stateLabel(state)}</span>
                     </div>
-                    {a?.reasoning && <div className="text-muted" style={{ fontSize: 11.5, lineHeight: 1.5, marginTop: 3 }}>{a.reasoning.slice(0, 120)}{a.reasoning.length > 120 ? '…' : ''}</div>}
+                    {a?.reasoning && <div className="text-muted" style={{ fontSize: 11.5, lineHeight: 1.5, marginTop: 3 }}>{a.reasoning}</div>}
                   </td>
                 );
               })}
@@ -150,7 +150,7 @@ function DuelView({ left, right }) {
         return (
           <div key={d.key} className="duel-grid" style={{ alignItems: 'center', padding: '15px 0', borderBottom: '1px solid var(--color-divider)' }}>
             <div style={{ textAlign: 'right', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 12 }}>
-              <span className="text-muted duel-reason" style={{ fontSize: 12 }}>{la?.reasoning?.slice(0, 80)}{(la?.reasoning?.length || 0) > 80 ? '…' : ''}</span>
+              <span className="text-muted duel-reason" style={{ fontSize: 12, lineHeight: 1.5, flex: 1, minWidth: 0 }}>{la?.reasoning}</span>
               <span className="num" style={{ fontFamily: 'var(--font-heading)', fontSize: 22, opacity: la && ra && la.score > ra.score ? 1 : 0.45 }}>{la ? la.score : '—'}</span>
               <DomainMark state={ls} size="lg" />
             </div>
@@ -160,7 +160,7 @@ function DuelView({ left, right }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <DomainMark state={rs} size="lg" />
               <span className="num" style={{ fontFamily: 'var(--font-heading)', fontSize: 22, opacity: la && ra && ra.score > la.score ? 1 : 0.45 }}>{ra ? ra.score : '—'}</span>
-              <span className="text-muted duel-reason" style={{ fontSize: 12 }}>{ra?.reasoning?.slice(0, 80)}{(ra?.reasoning?.length || 0) > 80 ? '…' : ''}</span>
+              <span className="text-muted duel-reason" style={{ fontSize: 12, lineHeight: 1.5, flex: 1, minWidth: 0 }}>{ra?.reasoning}</span>
             </div>
           </div>
         );
