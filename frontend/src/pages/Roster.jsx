@@ -5,6 +5,7 @@ import { DOMAINS, STATUS_LABEL, stateOf, scoreColor, weight } from '../domains.j
 import DomainStrip, { getDomainCounts } from '../components/DomainStrip.jsx';
 import DomainMark from '../components/DomainMark.jsx';
 import Dialog from '../components/Dialog.jsx';
+import { useToast } from '../components/Toast.jsx';
 
 export default function Roster() {
   const [partners, setPartners] = useState([]);
@@ -13,7 +14,10 @@ export default function Roster() {
   const [showAdd, setShowAdd] = useState(false);
   const [selfDomains, setSelfDomains] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [pendingDelete, setPendingDelete] = useState(null);
+  const [deleting, setDeleting] = useState(false);
   const navigate = useNavigate();
+  const toast = useToast();
 
   useEffect(() => { load(); }, []);
 
@@ -27,6 +31,26 @@ export default function Roster() {
       setSelfDomains(profile.domains || []);
     } catch (e) { console.error(e); }
     setLoading(false);
+  }
+
+  async function confirmDelete() {
+    const p = pendingDelete;
+    setDeleting(true);
+    try {
+      await api.partners.delete(p.id);
+      setPartners(prev => prev.filter(x => x.id !== p.id));
+      setPendingDelete(null);
+      toast(`Removed ${p.name} from the roster.`, 'success', {
+        label: 'Undo',
+        onClick: async () => {
+          try { await api.partners.restore(p.id); await load(); }
+          catch (e) { toast('Could not restore: ' + e.message); }
+        },
+      });
+    } catch (e) {
+      toast('Could not remove: ' + e.message);
+    }
+    setDeleting(false);
   }
 
   function getComposite(p) {
@@ -112,11 +136,30 @@ export default function Roster() {
           )}
 
           {view === 'grid' ? (
-            <CardGrid partners={filtered} navigate={navigate} />
+            <CardGrid partners={filtered} navigate={navigate} onDelete={setPendingDelete} />
           ) : (
-            <RankedList partners={filtered} navigate={navigate} />
+            <RankedList partners={filtered} navigate={navigate} onDelete={setPendingDelete} />
           )}
         </>
+      )}
+
+      {pendingDelete && (
+        <Dialog
+          title={`Remove ${pendingDelete.name}?`}
+          onClose={() => !deleting && setPendingDelete(null)}
+          actions={
+            <>
+              <button className="btn btn-secondary" onClick={() => setPendingDelete(null)} disabled={deleting}>Cancel</button>
+              <button className="btn btn-danger" onClick={confirmDelete} disabled={deleting}>
+                {deleting ? 'Removing…' : 'Remove'}
+              </button>
+            </>
+          }
+        >
+          <p className="text-muted" style={{ fontSize: 14, margin: 0 }}>
+            They'll disappear from the roster along with their notes and scores. You can undo this right after.
+          </p>
+        </Dialog>
       )}
 
       {showAdd && <AddPartnerDialog onClose={() => setShowAdd(false)} onCreated={(id) => { setShowAdd(false); navigate(`/partner/${id}`); }} />}
@@ -142,7 +185,19 @@ function EmptyState({ onAdd }) {
   );
 }
 
-function CardGrid({ partners, navigate }) {
+function RemoveButton({ partner, onDelete }) {
+  return (
+    <button
+      className="btn roster-remove"
+      aria-label={`Remove ${partner.name}`}
+      onClick={e => { e.stopPropagation(); onDelete(partner); }}
+    >
+      Remove
+    </button>
+  );
+}
+
+function CardGrid({ partners, navigate, onDelete }) {
   return (
     <div className="card-grid">
       {partners.map(p => {
@@ -175,6 +230,7 @@ function CardGrid({ partners, navigate }) {
                 {!p.latestRun && <span className="text-muted">not yet analysed</span>}
                 {p.stale && <span className="tag tag-accent">stale</span>}
                 {counts.flag > 0 && <span className="tag tag-outline">{counts.flag === 1 ? '1 flag' : `${counts.flag} flags`}</span>}
+                <span style={{ marginLeft: 'auto' }}><RemoveButton partner={p} onDelete={onDelete} /></span>
               </div>
             </div>
           </div>
@@ -184,7 +240,7 @@ function CardGrid({ partners, navigate }) {
   );
 }
 
-function RankedList({ partners, navigate }) {
+function RankedList({ partners, navigate, onDelete }) {
   return (
     <div style={{ borderTop: '1px solid var(--color-divider)' }}>
       {partners.map((p, i) => {
@@ -204,6 +260,7 @@ function RankedList({ partners, navigate }) {
               <span className="tag tag-neutral">{STATUS_LABEL[p.status]}</span>
               {p.stale && <span className="tag tag-accent">stale</span>}
               {counts.flag > 0 && <span className="tag tag-outline">{counts.flag === 1 ? '1 flag' : `${counts.flag} flags`}</span>}
+              <RemoveButton partner={p} onDelete={onDelete} />
             </div>
             <div className="rr-score" style={{ textAlign: 'right' }}>
               {score != null && (

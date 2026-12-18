@@ -134,6 +134,13 @@ img { display: block; max-width: 100%; }
 .btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
 .btn-ghost:active { background: color-mix(in srgb, var(--color-accent) 18%, transparent); }
 .btn-icon { width: 36px; height: 36px; padding: 0; }
+.btn-danger { color: var(--color-flag); border-color: var(--color-flag); }
+.btn-danger:hover { background: color-mix(in srgb, var(--color-flag) 12%, transparent); }
+.roster-remove {
+  font-size: 11px; padding: 3px 8px;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+.roster-remove:hover, .roster-remove:focus-visible { color: var(--color-flag); background: color-mix(in srgb, var(--color-flag) 10%, transparent); }
 .btn-block { width: 100%; margin-top: var(--space-2); }
 
 /* --- Forms --- */
