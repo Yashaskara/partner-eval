@@ -5,6 +5,7 @@ import { DOMAINS, STATUS_LABEL, stateOf, stateLabel, scoreColor, weight } from '
 import DomainStrip from '../components/DomainStrip.jsx';
 import DomainMark from '../components/DomainMark.jsx';
 import Dialog from '../components/Dialog.jsx';
+import EditPartnerDialog from '../components/EditPartnerDialog.jsx';
 import { useToast } from '../components/Toast.jsx';
 
 export default function PartnerDetail() {
@@ -292,51 +293,6 @@ function AddNoteDialog({ partnerId, onClose, onSaved }) {
         <button className={`btn ${type === 'negative' ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setType('negative')}>− Gave pause</button>
       </div>
       <textarea className="input" value={text} onChange={e => setText(e.target.value)} placeholder="What stood out…" rows={3} autoFocus />
-    </Dialog>
-  );
-}
-
-function EditPartnerDialog({ partner, onClose, onSaved }) {
-  const [name, setName] = useState(partner.name);
-  const [source, setSource] = useState(partner.source);
-  const [status, setStatus] = useState(partner.status);
-  const [saving, setSaving] = useState(false);
-
-  async function handleSave() {
-    setSaving(true);
-    try {
-      await api.partners.update(partner.id, { name, source, status });
-      onSaved();
-    } catch (e) { console.error(e); setSaving(false); }
-  }
-
-  return (
-    <Dialog
-      title="Edit partner"
-      onClose={onClose}
-      actions={
-        <>
-          <button className="btn btn-secondary" onClick={onClose}>Cancel</button>
-          <button className="btn btn-primary" onClick={handleSave} disabled={saving}>Save</button>
-        </>
-      }
-    >
-      <div className="field" style={{ marginBottom: 12 }}>
-        <label>Name</label>
-        <input className="input" value={name} onChange={e => setName(e.target.value)} />
-      </div>
-      <div className="field" style={{ marginBottom: 12 }}>
-        <label>Source</label>
-        <input className="input" value={source} onChange={e => setSource(e.target.value)} />
-      </div>
-      <div className="field">
-        <label>Status</label>
-        <div className="seg">
-          {['active', 'paused', 'rejected'].map(s => (
-            <button key={s} className={`seg-opt${status === s ? ' active' : ''}`} onClick={() => setStatus(s)}>{STATUS_LABEL[s]}</button>
-          ))}
-        </div>
-      </div>
     </Dialog>
   );
 }
